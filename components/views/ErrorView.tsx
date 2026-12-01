@@ -1,30 +1,4 @@
-import { ArrowLeft, AlertCircle } from "lucide-react";
+import { ArrowLeft, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-interface ErrorViewProps {
-  error: string;
-  onBack: () => void;
-}
-
-export function ErrorView({ error, onBack }: ErrorViewProps) {
-  return (
-    <div className="animated-bg min-h-screen flex items-center justify-center px-4 py-10">
-      <div className="hero-shell w-full max-w-xl p-8 sm:p-10 flex flex-col items-center gap-6 text-center">
-        <div className="size-16 rounded-2xl bg-destructive/18 border border-destructive/35 flex items-center justify-center">
-          <AlertCircle className="size-8 text-destructive" />
-        </div>
-        <div>
-          <p className="soft-tag mx-auto mb-3">Request Failed</p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">
-            Oops! Something went wrong
-          </h2>
-          <p className="text-muted-foreground">{error}</p>
-        </div>
-        <Button onClick={onBack} variant="outline" className="gap-2">
-          <ArrowLeft className="size-4" />
-          Try Again
-        </Button>
-      </div>
-    </div>
-  );
-}
+interface ErrorViewProps { error: string; onBack: () => void; }
+export function ErrorView({ error, onBack }: ErrorViewProps) { return <main className="site-shell flex min-h-dvh items-center justify-center p-5"><section className="editorial-card w-full max-w-xl bg-[#ff6047] p-7 sm:p-10"><p className="eyebrow">Data transmission interrupted</p><h1 className="display mt-6 text-5xl sm:text-6xl">WE HIT A<br />SNAG.</h1><p className="mt-8 max-w-md border-l-2 border-foreground pl-4 text-lg leading-relaxed">{error}</p><Button onClick={onBack} size="lg" className="mt-10 rounded-none bg-foreground px-5 text-background hover:bg-foreground"><ArrowLeft /> Try another username</Button><p className="mono mt-5 flex items-center gap-2 text-xs"><RefreshCw className="size-3" /> GitHub can sometimes take a moment. Try again shortly.</p></section></main>; }

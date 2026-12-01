@@ -1,26 +1,4 @@
-import { Loader2 } from "lucide-react";
-
-interface LoadingViewProps {
-  username: string;
-}
-
-export function LoadingView({ username }: LoadingViewProps) {
-  return (
-    <div className="animated-bg min-h-screen flex items-center justify-center px-4 py-10">
-      <div className="hero-shell w-full max-w-xl p-8 sm:p-10 flex flex-col items-center gap-6 text-center">
-        <div className="size-16 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center">
-          <Loader2 className="size-9 text-primary animate-spin" />
-        </div>
-        <div>
-          <p className="soft-tag mx-auto mb-3">Crunching Stats</p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">
-            Generating Your Wrapped
-          </h2>
-          <p className="text-muted-foreground">
-            Analyzing @{username}&apos;s GitHub activity...
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
+import { Code2, Database, Sparkles } from "lucide-react";
+interface LoadingViewProps { username: string; }
+export function LoadingView({ username }: LoadingViewProps) { return <main className="site-shell flex min-h-dvh items-center justify-center p-5"><section className="editorial-card noise w-full max-w-2xl p-6 sm:p-10"><p className="eyebrow">Building @{username}&apos;s annual issue</p><h1 className="display mt-7 text-5xl sm:text-7xl">FINDING THE<br /><span className="bg-secondary px-2">GOOD STUFF.</span></h1><div className="mt-12 h-3 overflow-hidden border-2 border-foreground bg-background"><div className="loading-bar h-full w-full bg-secondary" /></div><div className="mt-6 grid gap-3 text-sm sm:grid-cols-3"><LoadStep icon={<Database />} text="Reading public activity" /><LoadStep icon={<Code2 />} text="Mapping your patterns" /><LoadStep icon={<Sparkles />} text="Writing your story" /></div></section></main>; }
+function LoadStep({ icon, text }: { icon: React.ReactNode; text: string }) { return <div className="flex items-center gap-2 border-t border-foreground/20 pt-3"><span className="text-foreground">{icon}</span><span className="mono text-xs text-muted-foreground">{text}</span></div>; }
