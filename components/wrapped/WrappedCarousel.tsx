@@ -9,7 +9,7 @@ import { ActivitySlide } from "./ActivitySlide";
 import { ReposSlide } from "./ReposSlide";
 import { GhostedSlide } from "./GhostedSlide";
 import { RoastSlide } from "./RoastSlide";
-import { PredictionsSlide } from "./PredictionsSlide";
+import { FuturePredictionSlide } from "./FuturePredictionSlide";
 import { AdviceSlide } from "./AdviceSlide";
 import { DevStorySlide } from "./DevStorySlide";
 import { SummarySlide } from "./SummarySlide";
@@ -21,7 +21,7 @@ interface WrappedCarouselProps {
 
 // In production (same origin), use empty string; in dev, set NEXT_PUBLIC_API_URL
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
-const TOTAL_SLIDES = 11;
+const TOTAL_SLIDES = 13;
 
 export function WrappedCarousel({ stats }: WrappedCarouselProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
@@ -192,11 +192,9 @@ export function WrappedCarousel({ stats }: WrappedCarouselProps) {
           <ReposSlide stats={stats} />
           <GhostedSlide stats={stats} />
           <RoastSlide roast={roast} isLoading={aiLoading && !roast} />
-          <PredictionsSlide
-            predictions={predictions}
-            isLoading={aiLoading && !predictions}
-            nextYear={stats.year + 1}
-          />
+          <FuturePredictionSlide chapter="language" prediction={predictions?.languagePrediction ?? null} isLoading={aiLoading && !predictions} stats={stats} nextYear={stats.year + 1} />
+          <FuturePredictionSlide chapter="open-source" prediction={predictions?.ossPrediction ?? null} isLoading={aiLoading && !predictions} stats={stats} nextYear={stats.year + 1} />
+          <FuturePredictionSlide chapter="energy" prediction={predictions?.burnoutRisk ?? null} isLoading={aiLoading && !predictions} stats={stats} nextYear={stats.year + 1} />
           <AdviceSlide advice={advice} isLoading={aiLoading && !advice} />
           <DevStorySlide
             devStory={devStory}

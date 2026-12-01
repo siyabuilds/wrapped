@@ -6,7 +6,7 @@ export { ActivitySlide } from "./ActivitySlide";
 export { ReposSlide } from "./ReposSlide";
 export { GhostedSlide } from "./GhostedSlide";
 export { RoastSlide } from "./RoastSlide";
-export { PredictionsSlide } from "./PredictionsSlide";
+export { FuturePredictionSlide } from "./FuturePredictionSlide";
 export { AdviceSlide } from "./AdviceSlide";
 export { DevStorySlide } from "./DevStorySlide";
 export { SummarySlide } from "./SummarySlide";
